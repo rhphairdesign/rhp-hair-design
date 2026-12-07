@@ -7,7 +7,7 @@
 <meta name="description" content="名古屋市南区の完全マンツーマン美容室 R.H.P hair design。静かなプライベート空間で、髪と地肌を丁寧にケアします。">
 <meta property="og:title" content="R.H.P hair design">
 <meta property="og:description" content="名古屋の完全マンツーマン美容室">
-<meta property="og:image" content="shop.jpg">
+<meta property="og:image" content="https://rhphairdesign.github.io/rhp-hair-design/hero.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap" rel="stylesheet">
@@ -28,10 +28,13 @@ nav{position:fixed;inset:0;z-index:30;background:var(--dark);color:#eee;display:
 nav.open{transform:none;visibility:visible}
 nav a{font:300 26px/2 var(--en);letter-spacing:.2em;text-decoration:none}
 nav button{position:absolute;top:14px;right:14px;width:44px;height:44px;background:none;border:0;color:#eee;font-size:30px;font-weight:200;cursor:pointer}
-.hero{position:relative;min-height:92svh;display:flex;align-items:flex-end;color:#fff;background:#1d2733 url(shop.jpg) 22% center/cover no-repeat}
-.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,20,28,.45) 0,rgba(15,20,28,.05) 30%,rgba(15,20,28,.88) 100%)}
-.hero-in{position:relative;padding:0 24px 40px;width:100%;max-width:880px;margin:0 auto;animation:rise 1.4s ease both}
-.hero h1{font:300 clamp(40px,12vw,68px)/1.15 var(--en);letter-spacing:.08em}
+.hero{position:relative;color:#fff;background:#1d2733}
+.hero-pic{position:relative;aspect-ratio:5/4;overflow:hidden}
+.hero-pic img{display:block;width:100%;height:100%;object-fit:cover;object-position:37% 50%}
+.hero-pic::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,20,28,.6) 0,rgba(15,20,28,0) 28%,rgba(29,39,51,0) 60%,#1d2733 100%)}
+.hero-in{position:relative;margin-top:-34px;padding:0 24px 48px;width:100%;max-width:880px;margin-left:auto;margin-right:auto;animation:rise 1.4s ease both}
+@media(min-width:700px){.hero-pic{aspect-ratio:16/8}.hero-pic img{object-position:50% 50%}}
+.hero h1{font:300 clamp(36px,11vw,64px)/1.15 var(--en);letter-spacing:.08em}
 .hero .sub{margin-top:14px;font:300 14px/1.6 var(--en);letter-spacing:.14em;color:#e4dfd5}
 .hero hr{width:22px;border:0;border-top:1px solid #e4dfd5;margin:26px 0 18px}
 .hero .copy{font-size:20px;letter-spacing:.2em}
@@ -78,6 +81,7 @@ footer{padding:20px 24px calc(30px + env(safe-area-inset-bottom,0px));text-align
 </nav>
 
 <div class="hero" id="top">
+  <div class="hero-pic"><img src="hero.jpg" alt="R.H.P hair design の外観" width="1600" height="863"></div>
   <div class="hero-in">
     <h1>R.H.P<br>hair design</h1>
     <p class="sub">Private Hair Salon</p>
@@ -167,7 +171,7 @@ var MENU = [["カット", "カット", 5900, 90, "カット単品メニュー"],
   $("mb").onclick=function(){t(true)};$("nc").onclick=function(){t(false)};
   nav.addEventListener("click",function(e){if(e.target.tagName==="A")t(false)});
   var hd=$("hd");
-  function s(){hd.classList.toggle("solid",window.scrollY>window.innerHeight*0.8)}
+  function s(){hd.classList.toggle("solid",window.scrollY>$("top").offsetHeight*0.6)}
   addEventListener("scroll",s,{passive:true});s();
 })();
 </script>
