@@ -105,6 +105,16 @@ section{padding:48px 24px 56px;max-width:1120px;margin:0 auto}
 .sec-head .ja{font-size:13.5px;font-weight:700;letter-spacing:.22em;color:#45423c}
 .sec-head::after{content:"";flex:1;border-top:1px solid #8f7350;transform:translateY(-4px)}
 
+/* news */
+#news{padding-top:44px;padding-bottom:0}
+.news-in{border-top:1px solid #8f7350;border-bottom:1px solid var(--line);padding:20px 2px 22px}
+.news-meta{display:flex;align-items:baseline;gap:16px}
+.news-meta .label{font:500 11.5px var(--en);letter-spacing:.3em;color:#5f4527}
+.news-meta .ja{font-size:12.5px;font-weight:700;letter-spacing:.22em;color:#45423c}
+.news-meta time{font:400 13px var(--en);letter-spacing:.08em;color:var(--mute)}
+.news-in h2{margin-top:10px;font-size:16.5px;font-weight:700;letter-spacing:.08em;line-height:1.7}
+.news-in p{margin-top:6px;font-size:14px;line-height:1.95;color:#45423c;white-space:pre-line;max-width:44em}
+
 /* concept */
 .concept-grid{display:grid;gap:36px}
 .ph{overflow:hidden}
@@ -268,6 +278,14 @@ footer .copy{margin-top:18px;font:300 11.5px var(--en);letter-spacing:.16em}
 
 <main>
 
+<section id="news" hidden aria-label="お知らせ">
+  <div class="news-in">
+    <div class="news-meta"><span class="label">NEWS</span><span class="ja">お知らせ</span><time id="news-date"></time></div>
+    <h2 id="news-title"></h2>
+    <p id="news-body"></p>
+  </div>
+</section>
+
 <section id="concept">
   <div class="sec-head"><span class="num">01</span><h2>CONCEPT</h2><span class="ja">コンセプト</span></div>
   <div class="concept-grid">
@@ -287,7 +305,7 @@ footer .copy{margin-top:18px;font:300 11.5px var(--en);letter-spacing:.16em}
 
   <details class="g">
     <summary><span class="cat">おすすめメニュー<small>RECOMMENDED</small></span><span class="toggle" aria-hidden="true"></span></summary>
-    <ul class="menu">
+    <ul class="menu" id="rec-list">
       <li><div class="name">カット＋カラー＋トリートメント＋マイクロバブル<em>カットとカラーに、トリートメントとマイクロバブルを合わせたセットです。　約180分</em></div><span class="p">¥15,400</span></li>
       <li><div class="name">カット＋カラー＋炭酸スパ＋マイクロバブル<em>カットとカラーに、炭酸スパとマイクロバブルを合わせた人気のフルコース。　約180分</em></div><span class="p">¥13,900</span></li>
       <li><div class="name">カット＋炭酸スパ＋マイクロバブル<em>カットに炭酸スパとマイクロバブルを合わせた、頭皮まで整えるコースです。　約90分</em></div><span class="p">¥7,900</span></li>
@@ -414,21 +432,108 @@ var CONFIG = {
   line: "",
   instagram: ""
 };
-// メニューデータ：[カテゴリ, メニュー名, 料金(税込), 所要時間(分), 補足]
-var MENU = [["カット", "カット", 5900, 90, ""], ["カット", "カット＋炭酸スパ＋マイクロバブル", 7900, 90, ""], ["カット", "カット＋トリートメント＋マイクロバブル", 8900, 90, ""], ["カット", "カット＋炭酸スパ＋トリートメント＋マイクロバブル", 10400, 90, ""], ["カット", "カット＋頭皮ケアコース", 8400, 90, "炭酸スパ・マイクロバブル・頭皮用トリートメント＆シャンプー"], ["カット", "カット＋リラクゼーションコース", 9900, 90, "ツボ押しスパ・マイクロバブル"], ["カット", "前髪カット", 1500, 30, "前髪のみのポイントカット"], ["カット", "小学生カット", 3900, 90, "簡易シャンプー・ブロー付き"], ["カット", "中高生カット", 4900, 90, ""], ["カット", "刈り上げのみ", 2900, 30, ""], ["カラー", "カラー", 9400, 120, "シャンプー・ブロー・マイクロバブル込み／ブリーチ＋¥2,200〜（要相談）"], ["カラー", "リタッチカラー", 8900, 120, "根元3cm前後／シャンプー・ブロー・マイクロバブル込み"], ["カラー", "カラー＋炭酸スパ＋マイクロバブル", 10900, 150, "ブリーチ＋¥2,200〜（要相談）"], ["カラー", "カラー＋トリートメント＋マイクロバブル", 12400, 150, "ブリーチ＋¥2,200〜（要相談）"], ["カラー", "カラー＋炭酸スパ＋トリートメント＋マイクロバブル", 13900, 150, "ブリーチ＋¥2,200〜（要相談）"], ["カラー", "リタッチカラー＋炭酸スパ＋マイクロバブル", 9900, 120, "根元3cm前後"], ["カラー", "リタッチカラー＋トリートメント＋マイクロバブル", 11400, 150, "根元3cm前後／＋¥660でホームケア"], ["カラー", "カット＋カラー＋炭酸スパ＋マイクロバブル", 13900, 180, "ダブルカラー・特殊カラーは除きます／＋¥2,000でトリートメント／＋¥660でホームケア／ブリーチ＋¥2,200〜（要相談）"], ["カラー", "カット＋カラー＋トリートメント＋マイクロバブル", 15400, 180, "ダブルカラー等は除きます／＋¥1,500で炭酸スパ／ブリーチ＋¥2,200〜（要相談）"], ["カラー", "カット＋カラー＋炭酸スパ＋トリートメント＋マイクロバブル", 16900, 180, "フルコースメニュー／ブリーチ＋¥2,200〜（要相談）"], ["カラー", "ハイライト追加", "¥2,500〜", "＋約30分", "カラーメニューに追加できます（10枚程度）"], ["パーマ", "パーマ", 8900, 120, "シャンプー・ブロー込み"], ["パーマ", "カット＋パーマ＋炭酸スパ＋マイクロバブル", 13900, 180, "特殊パーマは除きます"], ["パーマ", "カット＋パーマ＋トリートメント＋マイクロバブル", 15400, 180, "特殊パーマは除きます"], ["パーマ", "デジタルパーマに変更", 2500, "＋約30分", "パーマメニューをデジタルパーマに変更できます"], ["縮毛矯正", "前髪縮毛矯正", 9900, 90, ""], ["縮毛矯正", "顔周り縮毛矯正", 12900, 120, ""], ["縮毛矯正", "ハーフ縮毛矯正", 14900, 150, "全体の半分くらい"], ["縮毛矯正", "縮毛矯正", 17900, 210, "全頭／シャンプー・ブロー込み"], ["縮毛矯正", "カット＋縮毛矯正＋炭酸スパ＋マイクロバブル", 23900, 270, ""], ["縮毛矯正", "カット＋縮毛矯正＋トリートメント＋マイクロバブル", 25400, 270, ""], ["縮毛矯正", "カット＋縮毛矯正＋炭酸スパ＋トリートメント＋マイクロバブル", 26900, 270, ""], ["トリートメント", "トリートメント", 4400, 20, "シャンプー・ブロー別／リンケージトリートメント使用／ホームケア付き"], ["スパ・その他", "ツボ押しスパ", 6200, 60, "シャンプー・ブロー込み"], ["スパ・その他", "シャンプー・ブロー", 3900, 40, ""], ["スパ・その他", "頭皮用トリートメント＆シャンプー追加", 1100, 0, "他のメニューに追加できます（所要時間はそのまま）"], ["スパ・その他", "炭酸スパ追加", 1500, 0, "他のメニューに追加できます（所要時間はそのまま）"], ["スパ・その他", "ツボ押しスパ追加", "¥2,200／¥3,700", "＋約30分", "炭酸スパ入りメニューからの変更 ¥2,200／炭酸スパが入っていない場合 ¥3,700"]];
+// メニューデータ：[カテゴリ, メニュー名, 料金(税込), 所要時間(分), 補足, 予約システムのメニューid（null=ホームページのみ）]
+var MENU = [["カット", "カット", 5900, 90, "", 1], ["カット", "カット＋炭酸スパ＋マイクロバブル", 7900, 90, "", 2], ["カット", "カット＋トリートメント＋マイクロバブル", 8900, 90, "", 3], ["カット", "カット＋炭酸スパ＋トリートメント＋マイクロバブル", 10400, 90, "", 4], ["カット", "カット＋頭皮ケアコース", 8400, 90, "炭酸スパ・マイクロバブル・頭皮用トリートメント＆シャンプー", 5], ["カット", "カット＋リラクゼーションコース", 9900, 90, "ツボ押しスパ・マイクロバブル", 6], ["カット", "前髪カット", 1500, 30, "前髪のみのポイントカット", 7], ["カット", "小学生カット", 3900, 90, "簡易シャンプー・ブロー付き", 31], ["カット", "中高生カット", 4900, 90, "", 32], ["カット", "刈り上げのみ", 2900, 30, "", null], ["カラー", "カラー", 9400, 120, "シャンプー・ブロー・マイクロバブル込み／ブリーチ＋¥2,200〜（要相談）", 8], ["カラー", "リタッチカラー", 8900, 120, "根元3cm前後／シャンプー・ブロー・マイクロバブル込み", 9], ["カラー", "カラー＋炭酸スパ＋マイクロバブル", 10900, 150, "ブリーチ＋¥2,200〜（要相談）", 10], ["カラー", "カラー＋トリートメント＋マイクロバブル", 12400, 150, "ブリーチ＋¥2,200〜（要相談）", 11], ["カラー", "カラー＋炭酸スパ＋トリートメント＋マイクロバブル", 13900, 150, "ブリーチ＋¥2,200〜（要相談）", 12], ["カラー", "リタッチカラー＋炭酸スパ＋マイクロバブル", 9900, 120, "根元3cm前後", 13], ["カラー", "リタッチカラー＋トリートメント＋マイクロバブル", 11400, 150, "根元3cm前後／＋¥660でホームケア", 14], ["カラー", "カット＋カラー＋炭酸スパ＋マイクロバブル", 13900, 180, "ダブルカラー・特殊カラーは除きます／＋¥2,000でトリートメント／＋¥660でホームケア／ブリーチ＋¥2,200〜（要相談）", 15], ["カラー", "カット＋カラー＋トリートメント＋マイクロバブル", 15400, 180, "ダブルカラー等は除きます／＋¥1,500で炭酸スパ／ブリーチ＋¥2,200〜（要相談）", 16], ["カラー", "カット＋カラー＋炭酸スパ＋トリートメント＋マイクロバブル", 16900, 180, "フルコースメニュー／ブリーチ＋¥2,200〜（要相談）", 17], ["カラー", "ハイライト追加", "¥2,500〜", "＋約30分", "カラーメニューに追加できます（10枚程度）", null], ["パーマ", "パーマ", 8900, 120, "シャンプー・ブロー込み", 18], ["パーマ", "カット＋パーマ＋炭酸スパ＋マイクロバブル", 13900, 180, "特殊パーマは除きます", 19], ["パーマ", "カット＋パーマ＋トリートメント＋マイクロバブル", 15400, 180, "特殊パーマは除きます", 20], ["パーマ", "デジタルパーマに変更", 2500, "＋約30分", "パーマメニューをデジタルパーマに変更できます", null], ["縮毛矯正", "前髪縮毛矯正", 9900, 90, "", 21], ["縮毛矯正", "顔周り縮毛矯正", 12900, 120, "", 22], ["縮毛矯正", "ハーフ縮毛矯正", 14900, 150, "全体の半分くらい", 23], ["縮毛矯正", "縮毛矯正", 17900, 210, "全頭／シャンプー・ブロー込み", 24], ["縮毛矯正", "カット＋縮毛矯正＋炭酸スパ＋マイクロバブル", 23900, 270, "", 25], ["縮毛矯正", "カット＋縮毛矯正＋トリートメント＋マイクロバブル", 25400, 270, "", 26], ["縮毛矯正", "カット＋縮毛矯正＋炭酸スパ＋トリートメント＋マイクロバブル", 26900, 270, "", 27], ["トリートメント", "トリートメント", 4400, 20, "シャンプー・ブロー別／リンケージトリートメント使用／ホームケア付き", 28], ["スパ・その他", "ツボ押しスパ", 6200, 60, "シャンプー・ブロー込み", 29], ["スパ・その他", "シャンプー・ブロー", 3900, 40, "", 30], ["スパ・その他", "頭皮用トリートメント＆シャンプー追加", 1100, 0, "他のメニューに追加できます（所要時間はそのまま）", null], ["スパ・その他", "炭酸スパ追加", 1500, 0, "他のメニューに追加できます（所要時間はそのまま）", null], ["スパ・その他", "ツボ押しスパ追加", "¥2,200／¥3,700", "＋約30分", "炭酸スパ入りメニューからの変更 ¥2,200／炭酸スパが入っていない場合 ¥3,700", null]];
 var CAT_EN = {"カット":"CUT","カラー":"COLOR","パーマ":"PERM","縮毛矯正":"STRAIGHT","トリートメント":"TREATMENT","スパ・その他":"SPA & OTHER"};
 (function(){
   var $=function(i){return document.getElementById(i)};
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-  var order=[],by={};
-  MENU.forEach(function(m){if(!by[m[0]]){by[m[0]]=[];order.push(m[0])}by[m[0]].push(m)});
   var yen=function(n){return typeof n==="number"?"¥"+n.toLocaleString("en-US"):n};
-  $("menu-groups").innerHTML=order.map(function(g,k){
-    var list=by[g];
-    return '<details class="g"><summary><span class="cat">'+esc(g)+'<small>'+esc(CAT_EN[g]||"")+'</small></span><span class="toggle" aria-hidden="true"></span></summary><ul class="menu">'+
-      list.map(function(m){return '<li><div class="name">'+esc(m[1])+'<em>'+(m[4]?esc(m[4])+'　':'')+(m[3]?(typeof m[3]==='number'?'約'+m[3]+'分':m[3]):'')+'</em></div><span class="p">'+yen(m[2])+'</span></li>'}).join("")+'</ul></details>'}).join("");
+  function menuLi(name,note,price,time){
+    var t=time?(typeof time==="number"?"約"+time+"分":time):"";
+    return '<li><div class="name">'+esc(name)+'<em>'+(note?esc(note)+(t?"　":""):"")+esc(t)+'</em></div><span class="p">'+esc(yen(price))+'</span></li>';
+  }
+  function renderMenus(){
+    var order=[],by={};
+    MENU.forEach(function(m){if(!by[m[0]]){by[m[0]]=[];order.push(m[0])}by[m[0]].push(m)});
+    var open={};
+    Array.prototype.forEach.call(document.querySelectorAll("#menu-groups details"),function(d,i){if(d.open)open[i]=true});
+    $("menu-groups").innerHTML=order.map(function(g,k){
+      return '<details class="g"'+(open[k]?" open":"")+'><summary><span class="cat">'+esc(g)+'<small>'+esc(CAT_EN[g]||"")+'</small></span><span class="toggle" aria-hidden="true"></span></summary><ul class="menu">'+
+        by[g].map(function(m){return menuLi(m[1],m[4],m[2],m[3])}).join("")+'</ul></details>'}).join("");
+  }
+  renderMenus();
   if(CONFIG.line){$("line-btn").href=CONFIG.line;$("line-btn").hidden=false}
   if(CONFIG.instagram){$("insta-btn").href=CONFIG.instagram;$("insta-btn").hidden=false}
+
+  // ---- 予約システム（Firestore）との連携 ----
+  // 料金・時間・おすすめ・お知らせ・LINE/Instagramだけを予約側から取る。
+  // 取得できない場合は、上の静的表示がそのまま残る。
+  var FS_BASE="https://firestore.googleapis.com/v1/projects/rhphairdesign-18b4d/databases/(default)/documents/appdata/";
+  var FS_KEY="AIzaSyAwWDL4S1uD6S2t5s_QzF2VHoaysc3Hja0";
+  // おすすめの補足文（ホームページ側の表記を維持する）
+  var REC_NOTE={
+    16:"カットとカラーに、トリートメントとマイクロバブルを合わせたセットです。",
+    15:"カットとカラーに、炭酸スパとマイクロバブルを合わせた人気のフルコース。",
+    2:"カットに炭酸スパとマイクロバブルを合わせた、頭皮まで整えるコースです。"
+  };
+  function fetchDoc(name){
+    var ctl=("AbortController" in window)?new AbortController():null;
+    var timer=ctl?setTimeout(function(){ctl.abort()},8000):null;
+    return fetch(FS_BASE+name+"?key="+FS_KEY,ctl?{signal:ctl.signal}:undefined)
+      .then(function(r){if(timer)clearTimeout(timer);if(!r.ok)throw new Error(r.status);return r.json()})
+      .then(function(j){
+        var v=j&&j.fields&&j.fields.value&&j.fields.value.stringValue;
+        return v?JSON.parse(v):null;
+      });
+  }
+  function applyMenus(remote){
+    if(!Array.isArray(remote)||!remote.length)return;
+    var byId={};
+    remote.forEach(function(m){if(m&&typeof m.id==="number")byId[m.id]=m});
+    // 料金・時間だけ予約側の値に差し替える（名前・補足はホームページ表記のまま）
+    MENU.forEach(function(m){
+      var r=m[5]!=null?byId[m[5]]:null;
+      if(!r)return;
+      if(typeof r.price==="number"&&r.price>0)m[2]=r.price;
+      if(typeof r.time==="number"&&r.time>0)m[3]=r.time;
+    });
+    renderMenus();
+    // おすすめ：予約側でHP表示（hpShow）に選ばれたものを hpOrder 順に。
+    // 未設定の間はデフォルトの3件（id 16→15→2）を予約側の料金・時間で表示する。
+    var hp=remote.filter(function(m){return m&&m.hpShow===true});
+    hp.sort(function(a,b){
+      var oa=typeof a.hpOrder==="number"?a.hpOrder:1e9;
+      var ob=typeof b.hpOrder==="number"?b.hpOrder:1e9;
+      return oa-ob||a.id-b.id;
+    });
+    var rec=hp.length?hp:[16,15,2].map(function(id){return byId[id]}).filter(Boolean);
+    if(!rec.length)return;
+    var hpById={};
+    MENU.forEach(function(m){if(m[5]!=null)hpById[m[5]]=m});
+    $("rec-list").innerHTML=rec.map(function(r){
+      var local=hpById[r.id];
+      var name=local?local[1]:(r.name||"");
+      var note=REC_NOTE[r.id]||(local?local[4]:"")||r.desc||"";
+      return menuLi(name,note,r.price,r.time);
+    }).join("");
+  }
+  function applyNews(n){
+    if(!n||n.active!==true)return;
+    var title=(n.title||"").trim(),body=(n.content||"").trim();
+    if(!title&&!body)return;
+    $("news-date").textContent=n.date||"";
+    $("news-title").textContent=title;
+    $("news-title").hidden=!title;
+    $("news-body").textContent=body;
+    $("news-body").hidden=!body;
+    $("news").hidden=false;
+  }
+  function applySns(h){
+    if(!h||typeof h!=="object")return;
+    function setBtn(id,on,url){
+      var el=$(id);
+      if(on===true&&typeof url==="string"&&/^https:\/\//.test(url)){el.href=url;el.hidden=false}
+      else if(on===false){el.hidden=true}
+    }
+    setBtn("line-btn",h.lineOn,h.lineUrl);
+    setBtn("insta-btn",h.instaOn,h.instaUrl);
+  }
+  if(window.fetch){
+    fetchDoc("rhp_custom_menus_nocoup").then(applyMenus).catch(function(){});
+    fetchDoc("rhp_news_settings_nocoup").then(applyNews).catch(function(){});
+    fetchDoc("rhp_hero_settings_nocoup").then(applySns).catch(function(){});
+  }
   var nav=$("nav");
   function t(o){nav.classList.toggle("open",o);document.body.style.overflow=o?"hidden":""}
   $("mb").onclick=function(){t(true)};$("nc").onclick=function(){t(false)};
